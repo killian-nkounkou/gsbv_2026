@@ -5,10 +5,10 @@ session_start();
 function connexionPDO()
 {
     
-    //$login = 'root';
-    $login = 'utilisateur2';
-    //$mdp = '';
-    $mdp = '-XO1SF8vB6STwC@a';
+    $login = 'root';
+    //$login = 'utilisateur2';
+    $mdp = '';
+    //$mdp = '-XO1SF8vB6STwC@a';
     $bd = 'gsbv_2026';
     $serveur = 'localhost';
     
