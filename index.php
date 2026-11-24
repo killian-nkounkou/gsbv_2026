@@ -4,8 +4,8 @@ ob_start();
 
 
 require_once('modele/collaborateur.modele.inc.php');
-
 require_once('modele/connexion.modele.inc.php');
+require_once('modele/medicament.modele.inc.php');
 
 
 
@@ -39,6 +39,18 @@ switch ($uc) {
         break;
     }
 
+    case 'medicaments': {  // Si uc=medicaments
+
+        if (!empty($_SESSION['login'])) {  // Si l'utilisateur est connecté
+            include("controleur/c_medicament.php");
+        } else {  // Si l'utilisateur n'est pas connecté
+            include("vues/v_accesInterdit.php");
+        }
+
+        break;
+    }
+
+
     case 'connexion': {
 
         include("controleur/c_connexion.php");
@@ -66,4 +78,3 @@ switch ($uc) {
 include("vues/v_footer.php");
 
 ob_end_flush();
-?>

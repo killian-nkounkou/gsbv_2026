@@ -14,7 +14,6 @@
             </div>
             <div class="test col-12 col-sm-8 col-lg-6 col-xl-5 col-xxl-4 py-lg-5 py-3">
                 <div class="formulaire">
-
                     <p><span class="carac">Matricule</span> : <?php echo htmlspecialchars($info['matricule']) ?></p>
                     <p><span class="carac">Nom</span> : <?php echo htmlspecialchars($info['nom']) ?></p>
                     <p><span class="carac">Prenom</span> : <?php echo htmlspecialchars($info['prenom']) ?></p>

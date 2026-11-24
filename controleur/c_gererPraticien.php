@@ -61,7 +61,7 @@ switch ($action) {
         $result = getPraticiensAccessiblesGestion($_SESSION['matricule'], $_SESSION['habilitation']);
 
         // Affichage du formulaire de gestion
-        include("vues/v_formulaireGererPraticien.php");
+        include("vues/v_gererPraticien.php");
         break;
     }
 
@@ -139,7 +139,7 @@ switch ($action) {
         }
 
         // Affichage de la vue de modification
-        include("vues/v_modifierPraticien.php");
+        include("vues/v_gererPraticien.php");
         break;
     }
 

@@ -16,7 +16,7 @@ switch ($action) {
 		}
 
 	case 'deconnexion': {
-
+			$_SESSION = array();
 			session_destroy();
 			header('location: index.php?uc=connexion&action=connexion');
 			break;
@@ -26,8 +26,10 @@ switch ($action) {
 
 			if (!isset($_SESSION['matricule'])) {
 				header('location: index.php?uc=connexion&action=connexion');
+
 			} else {
-				$info = getAllInformationCompte($_SESSION['matricule']);
+				$matricule = $_SESSION['matricule'];
+				$info = getAllInformationCompte($matricule);
 				$_SESSION['region'] = $info['region'];
 				include("vues/v_profil.php");
 			}

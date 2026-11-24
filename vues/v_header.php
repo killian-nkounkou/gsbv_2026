@@ -37,7 +37,7 @@
                         </li>
 
 
-
+                        <!--Afficher tous les praticiens-->
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle btn-outline-info rounded-pill px-3 fw-bold" href="#"
                                 id="dropdownPraticiens" role="button" data-bs-toggle="dropdown">
@@ -54,7 +54,7 @@
                                     </a>
                                 </li>
 
-                                <!-- Visible uniquement pour habilitation 2 ou 3 (délégué ou responsable) -->
+                            <!-- Gestion des praticiens-->
                                 <?php if ($_SESSION['habilitation'] == 2 || $_SESSION['habilitation'] == 3): ?>
 
                                     <li>
@@ -68,6 +68,27 @@
 
                             </ul>
                         </li>
+
+
+                        <!--Afficher tous les médicaments-->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle btn-outline-info rounded-pill px-3 fw-bold" href="#"
+                                id="dropdownPraticiens" role="button" data-bs-toggle="dropdown">
+                                Médicaments
+                            </a>
+
+                            <ul class="dropdown-menu text-center">
+
+                                <!-- Visible pour tout utilisateur connecté (y compris visiteur) -->
+                                <li>
+                                    <a class="dropdown-item fw-bold"
+                                        href="index.php?uc=medicaments&action=affichermedicament">
+                                        Afficher tous les médicaments
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
 
 
                         <li class="nav-item">

@@ -5,9 +5,11 @@ session_start();
 function connexionPDO()
 {
     
-    $login = 'root';
-    $mdp = '';
-    $bd = 'gsbv2026';
+    //$login = 'root';
+    $login = 'utilisateur2';
+    //$mdp = '';
+    $mdp = '-XO1SF8vB6STwC@a';
+    $bd = 'gsbv_2026';
     $serveur = 'localhost';
     
     /* serveur de production pour code pays espagne
