@@ -40,7 +40,20 @@
                     <p>Bilan du rapport : </p>
                 
                     <p>Date de visite : </p>
-                    <p>Motif : </p>
+                    <p>Motif : 
+                        <select required name="motif" class="form-select mt-3">
+
+                        <!-- Liste déroulante permettant de récupérer les motifs -->
+                        <option value class="text-center">- Choisissez le motif a présenté -</option>
+                        <?php
+
+                        // Liste les codes et les description des différents motifs en liste déroulante
+                        foreach ($motif as $key) {
+                            echo '<option value="' . $key['MOT_CODE'] . '" class="form-control">' . $key['MOT_LIBELLE'] . '</option>';
+                        }
+                        ?>
+                        </select>
+                    </p>
                     <p>1er médicament présenté : 
                         <select required name="medicament" class="form-select mt-3">
 
@@ -71,7 +84,7 @@
                     </p>
                 </section>
 
-                <a class="btn rounded-pill btn-outline-dark px-4 me-4 dark-300" href="index.php?uc=rapportdevisite&action=redigerrapport">Valider</a>
+                <a class="btn rounded-pill btn-outline-dark px-4 me-4 dark-300" href="index.php?uc=rapportdevisite&action=rechercherrapport">Valider</a>
             </div>
         </div>
         

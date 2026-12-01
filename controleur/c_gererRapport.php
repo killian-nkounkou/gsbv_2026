@@ -24,6 +24,8 @@ switch ($action) {
         $result = getAllNomPraticien();
         // Récupère le liste complète des médicament (fonction existante dans le modèle)
         $medic = getAllNomMedicament();
+        // Récupère le liste complète des motifs (fonction existante dans le modèle)
+        $motif = getMotif();
 
         include("vues/v_formulaireRapportDeVisite.php");
         break;
