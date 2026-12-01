@@ -21,21 +21,6 @@ function getAllNomPraticien()
 
 
 /**
- * Récupère le nom d'un médicament présenté
- */
-function getAllNomMedicament()
-{
-    try{
-        $pdo = connexionPDO();
-        $req = 'SELECT MED_NOMCOMMERCIAL FROM medicament ORDER BY MED_DEPOTLEGAL';
-        return $pdo->query($req)->fetchAll(PDO::FETCH_ASSOC);
-    }catch (PDOException $e) {
-        die("Erreur SQL (getAllNomMedicament) : " . $e->getMessage());
-    }
-}
-
-
-/**
  * Récupère le code d'un médicament présenté
  */
 function getAllCodeMedicament()
