@@ -6,8 +6,10 @@ if (empty($_SESSION['login'])) {
     exit;
 }
 
-// Modèle praticien
+// Modèle rapport
 include_once __DIR__ . '/../modele/rapport.modele.inc.php';
+// Modèle médicament
+include_once __DIR__ . '/../modele/medicament.modele.inc.php';
 
 // L'action par défaut est formulaireGestion
 $action = $_REQUEST['action'] ?? 'formulaireGestion';
@@ -20,6 +22,8 @@ switch ($action) {
         $matricule = $_SESSION['login'];
         // Récupère la liste complète des praticiens (fonction existante dans le modèle)
         $result = getAllNomPraticien();
+        // Récupère le liste complète des médicament (fonction existante dans le modèle)
+        $medic = getAllNomMedicament();
 
         include("vues/v_formulaireRapportDeVisite.php");
         break;

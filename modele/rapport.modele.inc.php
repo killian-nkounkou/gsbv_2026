@@ -20,6 +20,9 @@ function getAllNomPraticien()
 }
 
 
+
+
+
 /**
  * Récupère le code d'un médicament présenté
  */

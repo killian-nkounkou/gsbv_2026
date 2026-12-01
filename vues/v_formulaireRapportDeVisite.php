@@ -8,16 +8,67 @@
                 <section class="row justify-content-left">
                     <p>Numéro du rapport : </p>
                     <p>Matricule du collaborateur : </p>
-                    <p>Praticien concerné : </p>
-                    <p>Remplaçant : </p>
+                    <p>Praticien concerné : 
+                        <select required name="praticien" class="form-select mt-3">
+
+                        <!-- Liste déroulante permettant de récupérer les praticiens -->
+                        <option value class="text-center">- Choisissez le praticien concerné -</option>
+                        <?php
+
+                        // Liste les noms et prénoms des différents praticiens en liste déroulante
+                        foreach ($result as $key) {
+                            echo '<option value="' . $key['PRA_NUM'] . '" class="form-control">' . $key['PRA_NOM'] . '  '.$key['PRA_PRENOM'] . '</option>';
+                        }
+                        ?>
+                        </select> 
+                    </p>
+                    <p>Remplaçant : 
+                        <select required name="praticien" class="form-select mt-3">
+
+                        <!-- Liste déroulante permettant de récupérer les praticiens -->
+                        <option value class="text-center">- Choisissez le praticien remplaçant -</option>
+                        <?php
+
+                        // Liste les noms et prénoms des différents praticiens en liste déroulante
+                        foreach ($result as $key) {
+                            echo '<option value="' . $key['PRA_NUM'] . '" class="form-control">' . $key['PRA_NOM'] . '  ' .$key['PRA_PRENOM'] . '</option>';
+                        }
+                        ?>
+                        </select>
+                    </p>
                     <p>Date de saisie : </p>
                     <p>Bilan du rapport : </p>
-                </section>
-                <section class="row justify-content-right">
+                
                     <p>Date de visite : </p>
                     <p>Motif : </p>
-                    <p>1er médicament présenté : </p>
-                    <p>2ème médicament présenté : </p>
+                    <p>1er médicament présenté : 
+                        <select required name="medicament" class="form-select mt-3">
+
+                        <!-- Liste déroulante permettant de récupérer les médicaments -->
+                        <option value class="text-center">- Choisissez le médicament présenté -</option>
+                        <?php
+
+                        // Liste les codes dépôt légal et les noms commerciaux des différents médicaments en liste déroulante
+                        foreach ($medic as $key) {
+                            echo '<option value="' . $key['MED_DEPOTLEGAL'] . '" class="form-control">' . $key['MED_DEPOTLEGAL'] . ' - ' . $key['MED_NOMCOMMERCIAL'] . '</option>';
+                        }
+                        ?>
+                        </select>
+                    </p>
+                    <p>2ème médicament présenté : 
+                        <select required name="medicament" class="form-select mt-3">
+
+                        <!-- Liste déroulante permettant de récupérer les médicaments -->
+                        <option value class="text-center">- Choisissez le médicament présenté -</option>
+                        <?php
+
+                        // Liste les codes dépôt légal et les noms commerciaux des différents médicaments en liste déroulante
+                        foreach ($medic as $key) {
+                            echo '<option value="' . $key['MED_DEPOTLEGAL'] . '" class="form-control">' . $key['MED_DEPOTLEGAL'] . ' - ' . $key['MED_NOMCOMMERCIAL'] . '</option>';
+                        }
+                        ?>
+                        </select>
+                    </p>
                 </section>
 
                 <a class="btn rounded-pill btn-outline-dark px-4 me-4 dark-300" href="index.php?uc=rapportdevisite&action=redigerrapport">Valider</a>
