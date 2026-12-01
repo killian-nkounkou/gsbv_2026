@@ -89,7 +89,31 @@
                             </ul>
                         </li>
 
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle btn-outline-info rounded-pill px-3 fw-bold" href="#"
+                                id="dropdownRapportDeVisite" role="button" data-bs-toggle="dropdown">
+                                Rapport de visite
+                            </a>
 
+                            <ul class="dropdown-menu text-center">
+
+                                <!-- Visible pour tout utilisateur connecté (y compris visiteur) -->
+                                <li>
+                                    <a class="dropdown-item fw-bold"
+                                        href="index.php?uc=rapportdevisite&action=redigerrapport">
+                                        Rédiger un rapport
+                                    </a>
+                                </li>
+                                
+                                <li>
+                                    <a class="dropdown-item fw-bold"
+                                        href="index.php?uc=rapportdevisite&action=rechercherrapport">
+                                        Mes rapports
+                                    </a>
+                                </li>
+                                
+                            </ul>
+                        </li>
 
                         <li class="nav-item">
                             <a class="nav-link btn-outline-info rounded-pill px-3 fw-bold"
