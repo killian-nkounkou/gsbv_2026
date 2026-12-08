@@ -98,6 +98,22 @@ function getMotif()
 }
 
 
+/**
+ * Récupère le nombre de rapport 
+ */
+function getNbRapport()
+{
+    try{
+        $pdo = connexionPDO();
+        $req = 'SELECT COUNT(*) FROM rapport_visite';
+        return $pdo->query($req)->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e){
+        die("Erreur SQL (getNbRapport) : " . $e->getMessage());
+    }
+}
+
+
+
 
 
 

@@ -22,10 +22,13 @@ switch ($action) {
         $matricule = $_SESSION['login'];
         // Récupère la liste complète des praticiens (fonction existante dans le modèle)
         $result = getAllNomPraticien();
-        // Récupère le liste complète des médicament (fonction existante dans le modèle)
+        // Récupère le liste complète des médicaments 
         $medic = getAllNomMedicament();
         // Récupère le liste complète des motifs (fonction existante dans le modèle)
         $motif = getMotif();
+        // Récupère le numéro du rapport (fonction existante dans le modèle)
+        $nbRapport = getNbRapport();
+        
 
         include("vues/v_formulaireRapportDeVisite.php");
         break;

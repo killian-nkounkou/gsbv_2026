@@ -13,7 +13,14 @@
     </div>
 </section>
 
-
+<section class="bg-light py-5">
+    <div class="container">
+        <div>
+            <h1>Mes Rapports</h1>
+            <a class="btn rounded-pill btn-outline-dark px-4 me-4 dark-300" href="index.php?uc=rapportdevisite&action=rechercherrapport">Voir mes rapports</a>
+        </div>
+    </div>
+</section>
 
 
 <?php

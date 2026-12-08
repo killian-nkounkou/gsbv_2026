@@ -6,9 +6,9 @@
             <div class="col-md-auto background-error">
                 <h1 class="h2 semi-bold-600 title-error">Rapport de visite </h1>
                 <section class="row justify-content-left">
-                    <p>Numéro du rapport : </p>
-                    <p>Matricule du collaborateur : </p>
-                    <p>Praticien concerné : 
+                    <p>Numéro du rapport : <?php //echo $nbRapport ?> </p>
+                    <p>Matricule du collaborateur : <?php echo $matricule; ?> </p>
+                    <p>Praticien concerné<span class="rouge">*</span> : 
                         <select required name="praticien" class="form-select mt-3">
 
                         <!-- Liste déroulante permettant de récupérer les praticiens -->
@@ -36,11 +36,11 @@
                         ?>
                         </select>
                     </p>
-                    <p>Date de saisie : </p>
-                    <p>Bilan du rapport : </p>
+                    <p>Date de saisie<span class="rouge">*</span> : </p>
+                    <p>Bilan du rapport<span class="rouge">*</span> : <textarea name="bilan" id="bilan"></textarea> </p>
                 
-                    <p>Date de visite : </p>
-                    <p>Motif : 
+                    <p>Date de visite<span class="rouge">*</span> : </p>
+                    <p>Motif<span class="rouge">*</span> : 
                         <select required name="motif" class="form-select mt-3">
 
                         <!-- Liste déroulante permettant de récupérer les motifs -->
