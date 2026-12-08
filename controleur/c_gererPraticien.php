@@ -10,14 +10,14 @@ if (empty($_SESSION['login'])) {
 include_once __DIR__ . '/../modele/praticien.modele.inc.php';
 
 // L'action par défaut est formulaireGestion
-$action = $_REQUEST['action'] ?? 'formulaireGestion';
+$action =$_REQUEST['action'] ?? 'formulaireGestion';
 
 switch ($action) {
 
     case 'formulairepraticien': {
 
         // $_SESSION['login'] contient probablement directement le matricule
-        $matricule = $_SESSION['login'];
+        $matricule =$_SESSION['login'];
 
         // Récupère la liste complète des praticiens (fonction existante dans le modèle)
         $result = getAllNomPraticien();
@@ -31,7 +31,7 @@ switch ($action) {
 
         if (!empty($_REQUEST['praticien'])) {
 
-            $pra = $_REQUEST['praticien'];
+            $pra =$_REQUEST['praticien'];
 
             // Récupère toutes les infos du praticien
             $info = getAllInformationPraticien($pra);
@@ -58,7 +58,7 @@ switch ($action) {
 
         // Délégué : praticiens de sa région
         // Responsable de secteur : praticiens de tout son secteur
-        $result = getPraticiensAccessiblesGestion($_SESSION['matricule'], $_SESSION['habilitation']);
+        $result = getPraticiensAccessiblesGestion($_SESSION['matricule'],$_SESSION['habilitation']);
 
         // Affichage du formulaire de gestion
         include("vues/v_gererPraticien.php");
@@ -74,9 +74,9 @@ switch ($action) {
 
         // Récupération du numéro du praticien (POST ou GET)
         if (!empty($_POST['praticien'])) {
-            $num = $_POST['praticien'];
+            $num =$_POST['praticien'];
         } elseif (!empty($_GET['num'])) {
-            $num = $_GET['num'];
+            $num =$_GET['num'];
         } else {
             // Aucun praticien sélectionné
             $_SESSION['alert'] = ["type" => "warning", "text" => "Veuillez sélectionner un praticien."];
@@ -84,17 +84,19 @@ switch ($action) {
             exit;
         }
 
+        // Récupération de la liste des praticiens accessibles pour le menu déroulant du haut
+        $result = getPraticiensAccessiblesGestion($_SESSION['matricule'],$_SESSION['habilitation']);
+
         // Récupération des données nécessaires au formulaire
-        $lesTypes = getAllTypesPraticien();
-        $lesSpecialites = getAllSpecialites();
+        $lesTypes = getAllTypesPraticien();$lesSpecialites = getAllSpecialites();
 
         // Si on revient d'une erreur ou d'une redirection, on recharge les données saisies depuis la session
         if (
             !empty($_SESSION['tempForm']) && !empty($_SESSION['tempForm']['num'])
-            && (string) $_SESSION['tempForm']['num'] === (string) $num
+            && (string) $_SESSION['tempForm']['num'] === (string)$num
         ) {
 
-            $val = $_SESSION['tempForm'];
+            $val =$_SESSION['tempForm'];
 
             // Pré-remplissage du praticien avec les valeurs saisies
             $praticien = [
@@ -110,7 +112,7 @@ switch ($action) {
             ];
 
             // Spécialités sélectionnées précédemment
-            $specialitesPraticien = $val['specialites'] ?? [];
+            $specialitesPraticien =$val['specialites'] ?? [];
 
             // Nettoyage de la session temporaire
             unset($_SESSION['tempForm']);
@@ -121,15 +123,13 @@ switch ($action) {
             $praticien = getAllInformationPraticien($num);
 
             // Si le praticien n'existe pas
-            if (!$praticien) {
-                $_SESSION['alert'] = ["type" => "danger", "text" => "Le praticien demandé n’existe pas."];
+            if (!$praticien) {$_SESSION['alert'] = ["type" => "danger", "text" => "Le praticien demandé n’existe pas."];
                 header("Location: index.php?uc=gestionPraticiens&action=formulaireGestion");
                 exit;
             }
 
             // Vérifie que le praticien appartient bien à la région du délégué ou au secteur complet du responsable de secteur
-            if (!praticienAccessibleGestion($num, $_SESSION['matricule'], $_SESSION['habilitation'])) {
-                $_SESSION['alert'] = ["type" => "danger", "text" => "Vous ne pouvez pas modifier ce praticien."];
+            if (!praticienAccessibleGestion($num,$_SESSION['matricule'], $_SESSION['habilitation'])) {$_SESSION['alert'] = ["type" => "danger", "text" => "Vous ne pouvez pas modifier ce praticien."];
                 header("Location: index.php?uc=gestionPraticiens&action=formulaireGestion");
                 exit;
             }
@@ -151,16 +151,8 @@ switch ($action) {
         }
 
         // Récupération et nettoyage des champs du formulaire
-        $num = trim($_POST['num']);
-        $nom = trim($_POST['nom']);
-        $prenom = trim($_POST['prenom']);
-        $adresse = trim($_POST['adresse']);
-        $cp = trim($_POST['cp']);
-        $ville = trim($_POST['ville']);
-        $coef = str_replace(',', '.', trim($_POST['coef']));
-        $coefConfiance = str_replace(',', '.', trim($_POST['coefConfiance']));
-        $type = isset($_POST['type']) ? trim($_POST['type']) : null;
-        $spe = $_POST['specialites'] ?? [];
+        $num = trim($_POST['num']);$nom = trim($_POST['nom']);$prenom = trim($_POST['prenom']);$adresse = trim($_POST['adresse']);$cp = trim($_POST['cp']);$ville = trim($_POST['ville']);$coef = str_replace(',', '.', trim($_POST['coef']));$coefConfiance = str_replace(',', '.', trim($_POST['coefConfiance']));$type = isset($_POST['type']) ? trim($_POST['type']) : null;
+        $spe =$_POST['specialites'] ?? [];
 
         // Le type peut être NULL
         if ($type === "") {
@@ -168,14 +160,12 @@ switch ($action) {
         }
 
         // Impossible de modifier un praticien inexistant
-        if (!praticienExiste($num)) {
-            $_SESSION['alert'] = ["type" => "danger", "text" => "Impossible de modifier : praticien inexistant."];
+        if (!praticienExiste($num)) {$_SESSION['alert'] = ["type" => "danger", "text" => "Impossible de modifier : praticien inexistant."];
             header("Location: index.php?uc=gestionPraticiens&action=creerPraticien");
             exit;
         }
 
-        if (!praticienAccessibleGestion($num, $_SESSION['matricule'], $_SESSION['habilitation'])) {
-            $_SESSION['alert'] = ["type" => "danger", "text" => "Vous ne pouvez pas modifier ce praticien."];
+        if (!praticienAccessibleGestion($num,$_SESSION['matricule'], $_SESSION['habilitation'])) {$_SESSION['alert'] = ["type" => "danger", "text" => "Vous ne pouvez pas modifier ce praticien."];
             header("Location: index.php?uc=gestionPraticiens&action=formulaireGestion");
             exit;
         }
@@ -184,12 +174,11 @@ switch ($action) {
         $ancienCp = getAncienCpPraticien($num);
 
         // Si le cp change, vérification de la région
-        if ($ancienCp !== null && $ancienCp !== $cp) {
+        if ($ancienCp !== null && $ancienCp !==$cp) {
 
             $pdo = connexionPDO();
 
             // Départements ancien et nouveau
-            // Utilisation de substr : substr(chaine, position_depart, longueur);
             $depAncien = substr($ancienCp, 0, 2);
             $depNouveau = substr($cp, 0, 2);
 
@@ -203,14 +192,14 @@ switch ($action) {
 
             // Région ancienne
             $stmt->execute([":dep" => $depAncien]);
-            $regionAncienne = $stmt->fetchColumn();
+            $regionAncienne =$stmt->fetchColumn();
 
             // Région nouvelle
             $stmt->execute([":dep" => $depNouveau]);
-            $regionNouvelle = $stmt->fetchColumn();
+            $regionNouvelle =$stmt->fetchColumn();
 
             // Interdiction de changer de région
-            if ($regionNouvelle !== $regionAncienne) {
+            if ($regionNouvelle !==$regionAncienne) {
 
                 $_SESSION['alert'] = [
                     "type" => "danger",
@@ -237,12 +226,10 @@ switch ($action) {
         }
 
         // Mise à jour des informations et des spécialités
-        $modifPraticien = updatePraticien($num, $nom, $prenom, $adresse, $cp, $ville, $coef, $coefConfiance, $type);
-        $modifSpecialites = updateSpecialitesPraticien($num, $spe);
+        $modifPraticien = updatePraticien($num,$nom, $prenom,$adresse, $cp,$ville, $coef,$coefConfiance, $type);$modifSpecialites = updateSpecialitesPraticien($num,$spe);
 
         // Message de succès ou d'erreur
-        if ($modifPraticien || $modifSpecialites) {
-            $_SESSION['alert'] = [
+        if ($modifPraticien || $modifSpecialites) {$_SESSION['alert'] = [
                 "type" => "success",
                 "text" => "Modifications enregistrées avec succès."
             ];
@@ -264,14 +251,22 @@ switch ($action) {
             exit;
         }
 
-        // Numéro automatique du prochain praticien (si le dernier praticien enregistré en bdd a le numéro 86, le suivant aura le numéro 87)
+        // Si le visiteur a annulé depuis la page de confirmation, on restaure ses saisies
+        if (!empty($_SESSION['tempForm'])) {
+            $_SESSION['old'] =$_SESSION['tempForm'];
+            unset($_SESSION['tempForm']);
+        }
+
+        // Récupération de la liste des praticiens accessibles pour le menu déroulant du haut
+        $result = getPraticiensAccessiblesGestion($_SESSION['matricule'],$_SESSION['habilitation']);
+
+        // Numéro automatique du prochain praticien
         $nextNum = getPraticienNum();
 
         // Données nécessaires au formulaire
-        $types = getAllTypesPraticien();
-        $lesSpecialites = getAllSpecialites();
+        $types = getAllTypesPraticien();$lesSpecialites = getAllSpecialites();
 
-        include("vues/v_creerPraticien.php");
+        include("vues/v_gererPraticien.php");
         break;
     }
 
@@ -283,16 +278,8 @@ switch ($action) {
         }
 
         // Récupération des champs du formulaire
-        $num = trim($_POST['num']);
-        $nom = trim($_POST['nom']);
-        $prenom = trim($_POST['prenom']);
-        $adresse = trim($_POST['adresse']);
-        $cp = trim($_POST['cp']);
-        $ville = trim($_POST['ville']);
-        $coef = str_replace(',', '.', trim($_POST['coef']));
-        $coefConfiance = str_replace(',', '.', trim($_POST['coefConfiance']));
-        $type = isset($_POST['type']) ? trim($_POST['type']) : null;
-        $spe = $_POST['specialites'] ?? [];
+        $num = trim($_POST['num']);$nom = trim($_POST['nom']);$prenom = trim($_POST['prenom']);$adresse = trim($_POST['adresse']);$cp = trim($_POST['cp']);$ville = trim($_POST['ville']);$coef = str_replace(',', '.', trim($_POST['coef']));$coefConfiance = str_replace(',', '.', trim($_POST['coefConfiance']));$type = isset($_POST['type']) ? trim($_POST['type']) : null;
+        $spe =$_POST['specialites'] ?? [];
 
         if ($type === "") {
             $type = null;
@@ -301,24 +288,17 @@ switch ($action) {
         // Validation des champs dans le formulaire
         $erreurs = [];
 
-        // Utilisation de preg_match : preg_match("regex", $chaine);
-        if (!preg_match("/^[a-zA-ZÀ-ÿ\- ]+$/u", $nom))
-            $erreurs[] = "Nom invalide.";
-        if (!preg_match("/^[a-zA-ZÀ-ÿ\- ]+$/u", $prenom))
-            $erreurs[] = "Prénom invalide.";
-        if (!preg_match("/^[0-9]{5}$/", $cp))
-            $erreurs[] = "Code postal invalide.";
-        if (!preg_match("/^[a-zA-ZÀ-ÿ\- ]+$/u", $ville))
-            $erreurs[] = "Ville invalide.";
-        if (!preg_match("/^[0-9]{1,9}(\.[0-9]{1,2})?$/", $coef))
-            $erreurs[] = "Coefficient de notoriété invalide.";
-        if (!preg_match("/^[0-9]{1,9}(\.[0-9]{1,2})?$/", $coefConfiance))
-            $erreurs[] = "Coefficient de confiance invalide.";
+        if (!preg_match("/^[a-zA-ZÀ-ÿ\- ]+$/u", $nom))$erreurs[] = "Nom invalide.";
+        if (!preg_match("/^[a-zA-ZÀ-ÿ\- ]+$/u", $prenom))$erreurs[] = "Prénom invalide.";
+        if (!preg_match("/^[0-9]{5}$/", $cp))$erreurs[] = "Code postal invalide.";
+        if (!preg_match("/^[a-zA-ZÀ-ÿ\- ]+$/u", $ville))$erreurs[] = "Ville invalide.";
+        if (!preg_match("/^[0-9]{1,9}(\.[0-9]{1,2})?$/", $coef))$erreurs[] = "Coefficient de notoriété invalide.";
+        if (!preg_match("/^[0-9]{1,9}(\.[0-9]{1,2})?$/", $coefConfiance))$erreurs[] = "Coefficient de confiance invalide.";
 
         // En cas d'erreurs, retour au formulaire
         if (!empty($erreurs)) {
-            $_SESSION['erreurs'] = $erreurs;
-            $_SESSION['old'] = $_POST;
+            $_SESSION['erreurs'] =$erreurs;
+            $_SESSION['old'] =$_POST;
             header("Location: index.php?uc=gestionPraticiens&action=creerPraticien");
             exit;
         }
@@ -328,22 +308,25 @@ switch ($action) {
         $aucuneSpe = empty($spe);
 
         // Confirmation par le visiteur
-        $confirmation = isset($_POST['confirmer']) && $_POST['confirmer'] == 1;
+        $confirmation = isset($_POST['confirmer']) &&$_POST['confirmer'] == 1;
 
         // Redirection vers la confirmation si besoin
         if (($aucunType || $aucuneSpe) && !$confirmation) {
 
-            $_SESSION['tempForm'] = $_POST;
-            $_SESSION['tempForm']['type'] = $type;
-            $_SESSION['tempForm']['specialites'] = $spe;
+            $_SESSION['tempForm'] =$_POST;
+            $_SESSION['tempForm']['type'] =$type;
+            $_SESSION['tempForm']['specialites'] =$spe;
 
             header("Location: index.php?uc=gestionPraticiens&action=confirmerCreationPraticien");
             exit;
         }
 
+        // Nettoyage éventuel de tempForm après confirmation
+        unset($_SESSION['tempForm']);
+
         // Création en bdd
-        insererPraticien($num, $nom, $prenom, $adresse, $cp, $ville, $coef, $coefConfiance, $type);
-        insererSpecialitesPraticien($num, $spe);
+        insererPraticien($num, $nom,$prenom, $adresse,$cp, $ville,$coef, $coefConfiance,$type);
+        insererSpecialitesPraticien($num,$spe);
 
         $_SESSION['alert'] = [
             "type" => "success",
