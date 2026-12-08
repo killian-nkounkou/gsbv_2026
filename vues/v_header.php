@@ -54,7 +54,7 @@
                                     </a>
                                 </li>
 
-                            <!-- Gestion des praticiens-->
+                                <!-- Gestion des praticiens-->
                                 <?php if ($_SESSION['habilitation'] == 2 || $_SESSION['habilitation'] == 3): ?>
 
                                     <li>
@@ -73,7 +73,7 @@
                         <!--Afficher tous les médicaments-->
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle btn-outline-info rounded-pill px-3 fw-bold" href="#"
-                                id="dropdownPraticiens" role="button" data-bs-toggle="dropdown">
+                                id="dropdownMedicaments" role="button" data-bs-toggle="dropdown">
                                 Médicaments
                             </a>
 
@@ -111,6 +111,18 @@
                                         Mes rapports
                                     </a>
                                 </li>
+
+                                <!-- Historique des rapports de la région / du secteur -->
+                                <?php if ($_SESSION['habilitation'] == 2 || $_SESSION['habilitation'] == 3): ?>
+
+                                    <li>
+                                        <a class="dropdown-item fw-bold"
+                                            href="index.php?uc=historiqueRapports&action=formulaireHistorique">
+                                            Historique des rapports
+                                        </a>
+                                    </li>
+
+                                <?php endif; ?>
                                 
                             </ul>
                         </li>

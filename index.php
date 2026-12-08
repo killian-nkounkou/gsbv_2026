@@ -48,6 +48,17 @@ switch ($uc) {
             include("vues/v_accesInterdit.php");
         }
 
+        break;
+    }
+
+
+    case 'historiqueRapports': {  // Consulter l'historique des rapports de la région / du secteur
+
+        if (!empty($_SESSION['login']) && ($_SESSION['habilitation'] == 2 || $_SESSION['habilitation'] == 3)) {
+            include("controleur/c_historiqueRapports.php");
+        } else {
+            include("vues/v_accesInterdit.php");
+        }
 
         break;
     }
