@@ -1,11 +1,10 @@
-<!-- Le modèle permet d'accéder aux données dans la base, c'est là que se font les requêtes SQL -->
-
 <?php
 
+// Modèle d'accès aux données pour la table praticien et ses tables associées
 include_once 'bd.inc.php';
 
 /**
- * Récupère le nom d'un praticien
+ * Récupère l'identifiant, le nom et le prénom de tous les praticiens
  */
 function getAllNomPraticien()
 {
@@ -19,21 +18,20 @@ function getAllNomPraticien()
 }
 
 /**
- * Récupère les infos d'un praticien
+ * Récupère toutes les informations d'un praticien ainsi que le libellé de son type
  */
 function getAllInformationPraticien($num)
 {
     try {
         $pdo = connexionPDO();
 
-        // On récupère toutes les informations du praticien ainsi que le libellé de son type
         $req = "SELECT p.*, t.TYP_LIBELLE
                 FROM praticien p
                 LEFT JOIN type_praticien t ON p.TYP_CODE = t.TYP_CODE
                 WHERE p.PRA_NUM = :num
                 ORDER BY p.PRA_NUM";
 
-        $stmt = $pdo->prepare($req);  // Requête préparée et paramétrée
+        $stmt = $pdo->prepare($req);
         $stmt->bindValue(":num", $num, PDO::PARAM_INT);
         $stmt->execute();
 
@@ -45,7 +43,7 @@ function getAllInformationPraticien($num)
 }
 
 /**
- * Liste des types de praticien
+ * Récupère la liste complète des types de praticiens
  */
 function getAllTypesPraticien()
 {
@@ -58,8 +56,10 @@ function getAllTypesPraticien()
 }
 
 /**
- * Récupère tous les praticiens d'une région.
- * Utilisé pour les délégués régionaux.
+ * Récupère les praticiens d'une région.
+ * Comme la table praticien ne contient pas REG_CODE, on récupère le département
+ * en prenant les 2 premiers chiffres du code postal complété à 5 chiffres (LPAD),
+ * puis on convertit en entier (CAST) pour faire la jointure avec departement.NoDEPT.
  */
 function getPraticiensDeLaRegion($regionSession)
 {
@@ -103,7 +103,7 @@ function getCodeRegionDuCollaborateur($matricule)
 
 /**
  * Récupère le code secteur du collaborateur connecté.
- * Si COL.SEC_CODE est vide, on le déduit à partir de sa région.
+ * COALESCE renvoie c.SEC_CODE s'il est renseigné, sinon r.SEC_CODE (déduit depuis sa région).
  */
 function getCodeSecteurDuCollaborateur($matricule)
 {
@@ -123,8 +123,7 @@ function getCodeSecteurDuCollaborateur($matricule)
 }
 
 /**
- * Récupère tous les praticiens d'un secteur.
- * Utilisé pour les responsables de secteur.
+ * Récupère tous les praticiens rattachés à un secteur donné (via le département du code postal)
  */
 function getPraticiensDuSecteur($secteurSession)
 {
@@ -151,9 +150,7 @@ function getPraticiensDuSecteur($secteurSession)
 }
 
 /**
- * Récupère les praticiens accessibles dans l'écran de gestion selon le rôle.
- * Habilitation 2 : praticiens de la région du délégué.
- * Habilitation 3 : praticiens de tout le secteur du responsable.
+ * Retourne les praticiens gérables selon le rôle : secteur entier pour habilitation 3, région sinon
  */
 function getPraticiensAccessiblesGestion($matricule, $habilitation)
 {
@@ -167,8 +164,8 @@ function getPraticiensAccessiblesGestion($matricule, $habilitation)
 }
 
 /**
- * Vérifie qu'un praticien appartient bien au périmètre de gestion du collaborateur.
- * Évite qu'un utilisateur modifie un praticien hors région/secteur en changeant l'URL.
+ * Vérifie si un praticien appartient bien au périmètre (région ou secteur) du collaborateur
+ * pour empêcher la modification d'un praticien hors zone via l'URL
  */
 function praticienAccessibleGestion($num, $matricule, $habilitation)
 {
@@ -209,8 +206,7 @@ function praticienAccessibleGestion($num, $matricule, $habilitation)
 }
 
 /**
- * Vérifie qu'un code postal saisi lors de la création appartient bien
- * à la région du délégué ou au secteur du responsable de secteur connecté (Règle métier 4-c).
+ * Vérifie lors de la création que le code postal saisi correspond bien à la région ou au secteur autorisé
  */
 function codePostalAccessibleGestion($cp, $matricule, $habilitation)
 {
@@ -247,7 +243,9 @@ function codePostalAccessibleGestion($cp, $matricule, $habilitation)
 }
 
 /**
- * Mise à jour du praticien
+ * Met à jour les informations d'un praticien.
+ * La condition PRA_CP = :ancienCp bloque la modification si le code postal a été changé
+ * (empêche de déplacer le praticien dans une autre région).
  */
 function updatePraticien($num, $nom, $prenom, $adresse, $cp, $ville, $coef, $coefConfiance, $type)
 {
@@ -288,7 +286,7 @@ function updatePraticien($num, $nom, $prenom, $adresse, $cp, $ville, $coef, $coe
 }
 
 /**
- * Permet de récupérer l'ancien code postal du praticien pour éviter de changer le praticien de région
+ * Récupère le code postal actuel d'un praticien avant modification
  */
 function getAncienCpPraticien($num)
 {
@@ -299,7 +297,7 @@ function getAncienCpPraticien($num)
 }
 
 /**
- * Permet de récupérer toutes les spécialités
+ * Récupère la liste complète des spécialités médicales
  */
 function getAllSpecialites()
 {
@@ -308,7 +306,7 @@ function getAllSpecialites()
 }
 
 /**
- * Récupère les spécialités d’un praticien
+ * Récupère les codes des spécialités associées à un praticien (FETCH_COLUMN retourne un tableau simple)
  */
 function getSpecialitesPraticien($num)
 {
@@ -319,7 +317,8 @@ function getSpecialitesPraticien($num)
 }
 
 /**
- * Met à jour les spécialités d’un praticien
+ * Met à jour les spécialités d'un praticien uniquement si la sélection a changé.
+ * On trie les deux tableaux (sort) pour comparer leur contenu quel que soit l'ordre de sélection.
  */
 function updateSpecialitesPraticien($num, $specialites)
 {
@@ -335,10 +334,12 @@ function updateSpecialitesPraticien($num, $specialites)
     sort($anciennes);
     sort($specialites);
 
+    // Si les spécialités n'ont pas changé, on évite une requête inutile
     if ($anciennes === $specialites) {
         return false;
     }
 
+    // Suppression des anciennes associations puis réinsertion des nouvelles dans posseder
     $pdo->prepare("DELETE FROM posseder WHERE PRA_NUM = :num")
         ->execute([":num" => $num]);
 
@@ -358,7 +359,7 @@ function updateSpecialitesPraticien($num, $specialites)
 }
 
 /**
- * Récupère les praticiens liés à la région du collaborateur.
+ * Récupère les praticiens de la région du collaborateur
  */
 function getPraticiensDuCollaborateur($matricule)
 {
@@ -368,7 +369,8 @@ function getPraticiensDuCollaborateur($matricule)
 }
 
 /**
- * Insère un nouveau praticien dans la base de données grâce au formulaire de création
+ * Insère un nouveau praticien en base de données.
+ * Si aucun type n'est renseigné ($type === null), on passe PDO::PARAM_NULL pour insérer NULL en SQL.
  */
 function insererPraticien($num, $nom, $prenom, $adresse, $cp, $ville, $coef, $coefConfiance, $type)
 {
@@ -399,7 +401,7 @@ function insererPraticien($num, $nom, $prenom, $adresse, $cp, $ville, $coef, $co
 }
 
 /**
- * Insère les spécialités d’un praticien dans la base de données grâce au formulaire de création
+ * Enregistre les spécialités sélectionnées pour un nouveau praticien dans la table posseder
  */
 function insererSpecialitesPraticien($num, $specialites)
 {
@@ -421,7 +423,7 @@ function insererSpecialitesPraticien($num, $specialites)
 }
 
 /**
- * Récupère le prochain numéro de praticien disponible
+ * Calcule le prochain numéro de praticien disponible (MAX + 1 car PRA_NUM n'est pas en AUTO_INCREMENT)
  */
 function getPraticienNum()
 {
@@ -437,7 +439,7 @@ function getPraticienNum()
 }
 
 /**
- * Indique si un praticien existe dans la base
+ * Vérifie si un numéro de praticien existe déjà dans la base
  */
 function praticienExiste($num)
 {
