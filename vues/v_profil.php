@@ -5,7 +5,7 @@
         <div class="structure-hero pt-lg-5 pt-4">
             <h1 class="titre text-center">Profil</h1>
             <p class="text text-center">
-                <?php echo (isset($infoNonPersonnelle))? "informations du collaborateur : " .htmlspecialchars($info['matricule']) . " " . $info['prenom'] : "informations personnelles."; ?>
+                <?php echo (isset($infoNonPersonnelle))? "informations du collaborateur : " .htmlspecialchars($info['matricule']) . " " . $info['prenom'] : "Informations personnelles."; ?>
             </p>
         </div>
         <div class="row align-items-center justify-content-center">
